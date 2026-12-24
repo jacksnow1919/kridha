@@ -1,9 +1,10 @@
 {
   "name": "kridhacashwave",
   "main": "src/index.js",
+  "account_id": "0fc3c9fae2385849571c65503a4f6b41",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
-  "kv_namespaces": [{ "binding": "LEADS", "id": "1b32139fc4c44712a1b119418ef791c2" }],
+  "kv_namespaces": [{ "binding": "LEADS", "id": "691304d6285e4b00bf74551f94cc7a99" }],
   "workers_dev": true,
   "routes": [
     { "pattern": "kridhacashwave.com", "zone_name": "kridhacashwave.com", "custom_domain": true },
