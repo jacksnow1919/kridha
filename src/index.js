@@ -58,6 +58,45 @@ async function handleApply(request, env) {
   return json({ ok: true, ref });
 }
 
+async function handleContact(request, env) {
+  let d;
+  try {
+    d = await request.json();
+  } catch {
+    return json({ error: "Invalid request" }, 400);
+  }
+  if (d.website) return json({ ok: true, ref: "KCM" + Date.now().toString(36).toUpperCase() }); // honeypot
+
+  const msg = {
+    name: clean(d.name, 80),
+    phone: clean(d.phone, 10).replace(/\D/g, ""),
+    email: clean(d.email, 120),
+    topic: clean(d.topic, 40),
+    app_ref: clean(d.ref, 20),
+    message: clean(d.message, 1500),
+    consent: d.consent === true,
+  };
+
+  if (msg.name.length < 2) return json({ error: "Please enter your full name" }, 400);
+  if (!/^[6-9]\d{9}$/.test(msg.phone)) return json({ error: "Invalid mobile number" }, 400);
+  if (msg.message.length < 5) return json({ error: "Please write your message" }, 400);
+  if (!msg.consent) return json({ error: "Consent is required" }, 400);
+
+  const lockKey = "clock:" + msg.phone;
+  if (await env.LEADS.get(lockKey)) {
+    return json({ error: "We already have your message. Please wait a few minutes before sending another" }, 429);
+  }
+
+  const now = new Date();
+  const ref = "KCM" + now.getTime().toString(36).toUpperCase();
+  await env.LEADS.put(
+    `contact:${now.toISOString()}:${ref}`,
+    JSON.stringify({ ...msg, ref, submitted_at: now.toISOString(), ip_country: request.cf?.country || null })
+  );
+  await env.LEADS.put(lockKey, "1", { expirationTtl: 300 });
+  return json({ ok: true, ref });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -71,6 +110,11 @@ export default {
     if (url.pathname === "/api/apply") {
       if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
       return handleApply(request, env);
+    }
+
+    if (url.pathname === "/api/contact") {
+      if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+      return handleContact(request, env);
     }
 
     const res = await env.ASSETS.fetch(request);

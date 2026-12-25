@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Kridha Cash Wave</title>
+<meta name="description" content="Send a message to Kridha Cash Wave about a loan request, an application you've already sent, or to report a fraud call. Our team replies by call or email.">
+<link rel="canonical" href="https://kridhacashwave.com/contact">
+<meta property="og:title" content="Contact Kridha Cash Wave"><meta property="og:url" content="https://kridhacashwave.com/contact"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"https://kridhacashwave.com/contact","name":"Contact Kridha Cash Wave"}</script>
+</head><body>
+<header><div class="container nav"><a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a><a href="/#apply" class="btn btn-primary">Apply Now</a></div></header>
+<section>
+  <div class="container apply-wrap">
+    <div class="apply-copy">
+      <span class="tag">Contact us</span>
+      <h1 style="font-size:clamp(28px,3.4vw,40px);margin:14px 0">Send us a message</h1>
+      <p>Questions about a loan, an application you've already sent, or a call you weren't sure about? Write to us here and our team will get back to you by call or email.</p>
+      <ul>
+        <li>Want a loan? The quickest route is the <a href="/#apply" style="color:var(--teal-d);text-decoration:underline">application form</a></li>
+        <li>Already applied? Add your reference number (starts with KCW)</li>
+        <li>Never share your OTP, PIN or password in this form</li>
+      </ul>
+    </div>
+    <form class="apply" id="contactForm" novalidate>
+      <div><label for="c_name">Full name</label><input id="c_name" name="name" required maxlength="80" autocomplete="name"></div>
+      <div><label for="c_phone">Mobile number</label><input id="c_phone" name="phone" required inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile"></div>
+      <div><label for="c_email">Email</label><input id="c_email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+      <div><label for="c_topic">Topic</label>
+        <select id="c_topic" name="topic"><option>New loan enquiry</option><option>Existing application</option><option>Report a fraud call</option><option>Privacy or data request</option><option>Other</option></select></div>
+      <div class="full"><label for="c_ref">Application reference (if any)</label><input id="c_ref" name="ref" maxlength="20" placeholder="KCW..."></div>
+      <div class="full"><label for="c_msg">Message</label><textarea id="c_msg" name="message" required maxlength="1500" rows="5"></textarea></div>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check full"><input type="checkbox" id="c_consent" name="consent" required> <span>I agree to be contacted by Kridha Cash Wave about this message, and I accept the <a href="/privacy">Privacy Policy</a>.</span></label>
+      <div class="form-msg" id="contactMsg"></div>
+      <div class="full"><button class="btn btn-primary" type="submit" id="contactBtn">Send Message</button></div>
+    </form>
+  </div>
+</section>
+<footer><div class="container"><div class="disclaimer">Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents.<div class="copy">© 2026 Kridha Cash Wave. <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></div></div></footer>
+<script src="/contact.js"></script>
+</body></html>
