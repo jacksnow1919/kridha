@@ -242,3 +242,15 @@ form.apply textarea{resize:vertical;min-height:120px}
 .nav-cta .btn{padding:11px 22px;white-space:nowrap}
 @media(max-width:1240px){.nav ul{gap:16px;font-size:14px}}
 @media(max-width:1100px) and (min-width:761px){.nav ul{gap:14px;font-size:13.5px}}
+/* homepage calculator tabs */
+.calc-tabs{display:flex;justify-content:center;gap:6px;background:#fff;border-radius:999px;padding:6px;width:max-content;max-width:100%;margin:0 auto 28px;box-shadow:var(--shadow)}
+.calc-tabs button{border:0;background:transparent;padding:12px 26px;border-radius:999px;font:inherit;font-weight:600;font-size:15px;color:var(--muted);cursor:pointer}
+.calc-tabs button.on{background:var(--teal);color:#fff}
+.calc-panel[hidden]{display:none}
+.fv-result{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;border-radius:20px;padding:34px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.fv-result .emi-label{color:#9fb3cc;font-size:14px}
+.fv-result .conv{font-family:Poppins,sans-serif;font-size:28px;font-weight:700;margin:6px 0 22px;color:var(--gold)}
+.fv-result .cmp{max-width:520px}
+.fv-result .cmp-note{max-width:520px}
+.fv-result .btn{margin-top:22px}
+@media(max-width:520px){.calc-tabs button{padding:10px 16px;font-size:14px}}

@@ -38,8 +38,7 @@
     <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
     <ul id="menu">
       <li><a href="#loans">Loans</a></li>
-      <li><a href="#calculator">Flat vs Reducing</a></li>
-      <li><a href="/loan-calculator">EMI Calculator</a></li>
+      <li><a href="#calculator">Calculators</a></li>
       <li><a href="#eligibility">Eligibility</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="/about">About</a></li>
@@ -109,36 +108,89 @@
 <section id="calculator" class="calc">
   <div class="container">
     <div class="section-head">
-      <span class="tag">Flat vs reducing rate calculator</span>
-      <h2>Flat rate or reducing balance: see the real cost</h2>
-      <p>A 12% flat rate is not the same as 12% on a reducing balance. Enter the rate you were quoted and see your EMI, total interest and the equivalent rate under the other method.</p>
+      <span class="tag">Loan calculators</span>
+      <h2>Check your EMI and the real cost of your rate</h2>
+      <p>Use the EMI calculator for your monthly instalment, schedule and prepayment savings. Quoted a flat rate? Switch to the flat vs reducing calculator to see what it really costs.</p>
     </div>
 
-    <div class="calc-box">
-      <div class="calc-inputs">
+    <div class="calc-tabs" role="tablist" aria-label="Choose a calculator">
+      <button type="button" class="on" data-tab="emiPanel" role="tab" aria-selected="true">EMI Calculator</button>
+      <button type="button" data-tab="fvPanel" role="tab" aria-selected="false">Flat vs Reducing</button>
+    </div>
+
+    <div id="emiPanel" class="calc-panel lc">
+      <div id="lcReport">
+    <div class="lc-card">
+      <div class="lc-grid">
+        <div><label for="loanType">Loan type</label>
+          <select id="loanType"><option>Personal Loan</option><option>Home Loan</option><option>Car Loan</option><option>Business Loan</option></select></div>
+        <div><label for="loanAmount">Loan amount (₹)</label><input id="loanAmount" type="number" min="1000" step="1000" value="500000"></div>
+        <div><label for="rate">Interest rate (% per year)</label><input id="rate" type="number" min="0" max="60" step="0.01" value="13.75"></div>
+        <div><label for="years">Tenure (years)</label><input id="years" type="number" min="1" max="30" step="1" value="5"></div>
+      </div>
+      <p class="lc-hint">Picking a loan type fills in an example rate and tenure. Change them to match your actual offer.</p>
+      <div class="lc-actions">
+        <button class="btn btn-primary" id="calcBtn" type="button">Calculate</button>
+        <button class="btn btn-outline" id="csvBtn" type="button">Download Excel (CSV)</button>
+        <button class="btn btn-outline" id="pdfBtn" type="button">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="lc-summary">
+      <div><span>Monthly EMI</span><b id="emi">₹0</b></div>
+      <div><span>Total interest</span><b id="totalInterest">₹0</b></div>
+      <div><span>Total payment</span><b id="totalPay">₹0</b></div>
+      <div><span>Loan closes in</span><b id="closeMonth">0 months</b></div>
+    </div>
+
+    <div class="lc-two">
+      <div class="lc-card">
+        <h3>EMI breakup for a month</h3>
+        <select id="monthSelect" aria-label="Select month"></select>
+        <div class="lc-rows">
+          <div><span>Interest</span><b id="bInterest">₹0</b></div>
+          <div><span>Principal</span><b id="bPrincipal">₹0</b></div>
+          <div><span>Balance after EMI</span><b id="bBalance">₹0</b></div>
+        </div>
+      </div>
+      <div class="lc-card">
+        <h3>Prepayment simulator</h3>
+        <div class="lc-grid two">
+          <div><label for="preMonth">Prepayment month</label><input id="preMonth" type="number" min="1" placeholder="e.g. 12"></div>
+          <div><label for="preAmount">Prepayment amount (₹)</label><input id="preAmount" type="number" min="0" step="1000" placeholder="e.g. 50000"></div>
+        </div>
+        <div class="lc-actions"><button class="btn btn-primary" id="preBtn" type="button">Apply prepayment</button><button class="btn btn-outline" id="preClear" type="button">Clear</button></div>
+        <p class="lc-pre" id="preOut">Your EMI stays the same and the loan ends earlier.</p>
+      </div>
+    </div>
+
+    <div class="lc-card"><canvas id="loanChart" height="140" aria-label="Interest and principal paid each month"></canvas></div>
+
+    <div class="lc-card lc-table">
+      <table>
+        <thead><tr><th>Month</th><th>EMI</th><th>Interest</th><th>Principal</th><th>Prepayment</th><th>Balance</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+      </div>
+    </div>
+
+    <div id="fvPanel" class="calc-panel lc" hidden>
+      <div class="lc-card">
         <div class="mode-toggle" role="tablist" aria-label="Rate you were quoted">
           <button type="button" class="on" data-mode="flat" role="tab" aria-selected="true">I have a flat rate</button>
           <button type="button" data-mode="reducing" role="tab" aria-selected="false">I have a reducing rate</button>
         </div>
-        <div class="field">
-          <div class="field-top"><label for="amt">Loan amount</label><div class="val">₹&nbsp;<input id="amtTxt" inputmode="numeric" aria-label="Loan amount"></div></div>
-          <input type="range" id="amt" min="10000" max="500000" step="5000" value="200000">
-          <div class="range-limits"><span>₹10,000</span><span>₹5,00,000</span></div>
+        <div class="lc-grid">
+          <div><label for="fvAmt">Loan amount (₹)</label><input id="fvAmt" type="number" min="1000" step="1000" value="200000"></div>
+          <div><label for="fvRate" id="rateLbl">Flat interest rate (% per year)</label><input id="fvRate" type="number" min="0.1" max="60" step="0.01" value="12"></div>
+          <div><label for="fvTen">Tenure (months)</label><input id="fvTen" type="number" min="1" max="360" step="1" value="24"></div>
         </div>
-        <div class="field">
-          <div class="field-top"><label for="rate" id="rateLbl">Flat interest rate (per year)</label><div class="val small"><input id="rateTxt" inputmode="decimal" aria-label="Interest rate">&nbsp;%</div></div>
-          <input type="range" id="rate" min="1" max="36" step="0.25" value="12">
-          <div class="range-limits"><span>1%</span><span>36%</span></div>
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <div class="field-top"><label for="ten">Tenure</label><div class="val small"><input id="tenTxt" inputmode="numeric" aria-label="Tenure in months">&nbsp;months</div></div>
-          <input type="range" id="ten" min="3" max="60" step="1" value="24">
-          <div class="range-limits"><span>3 months</span><span>60 months</span></div>
-        </div>
+        <div class="lc-actions"><button class="btn btn-primary" id="fvBtn" type="button">Compare</button></div>
       </div>
-      <div class="calc-result">
+      <div class="fv-result">
         <div class="emi-label">Your rate converts to</div>
-        <div class="conv" id="convOut">12% flat = 21.4% reducing</div>
+        <div class="conv" id="convOut"></div>
         <table class="cmp">
           <thead><tr><th></th><th>Flat rate</th><th>Reducing balance</th></tr></thead>
           <tbody>
@@ -152,7 +204,6 @@
         <a href="#apply" class="btn btn-primary" id="calcApply">Apply for this loan</a>
       </div>
     </div>
-    <p class="calc-more">Need a month-by-month schedule, prepayment check or a PDF? Use the <a href="/loan-calculator">full loan calculator</a>.</p>
   </div>
 </section>
 
@@ -269,7 +320,7 @@
         <p>Personal loans with a simple online process and clear costs.</p>
         <p class="foot-phone">Call or WhatsApp: <a href="tel:+918130024837">+91 81300 24837</a></p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#loans">Loan options</a></li><li><a href="#calculator">Flat vs reducing calculator</a></li><li><a href="/loan-calculator">Loan calculator</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#apply">Apply now</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#loans">Loan options</a></li><li><a href="#calculator">Loan calculators</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#apply">Apply now</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     </div>
@@ -280,6 +331,8 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/loan-calculator.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>
