@@ -1,83 +1,13 @@
 (function () {
   var inr = function (n) { return "₹" + Math.round(n).toLocaleString("en-IN"); };
   var $ = function (id) { return document.getElementById(id); };
-  $("yr").textContent = new Date().getFullYear();
-
-  // ---------- Calculator tabs ----------
-  document.querySelectorAll(".calc-tabs button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll(".calc-tabs button").forEach(function (x) {
-        var on = x === b;
-        x.classList.toggle("on", on); x.setAttribute("aria-selected", on);
-        $(x.getAttribute("data-tab")).hidden = !on;
-      });
-    });
-  });
-
-  // ---------- Flat vs reducing calculator ----------
-  var mode = "flat";
-  function emiReducing(P, annual, N) {
-    var r = annual / 12 / 100;
-    return r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
-  }
-  // reducing rate that gives the same EMI as a flat rate (bisection)
-  function flatToReducing(P, flat, N) {
-    var target = (P + P * flat / 100 * N / 12) / N, lo = 0, hi = 300;
-    for (var i = 0; i < 80; i++) {
-      var mid = (lo + hi) / 2;
-      if (emiReducing(P, mid, N) > target) hi = mid; else lo = mid;
-    }
-    return (lo + hi) / 2;
-  }
-  function reducingToFlat(P, red, N) {
-    var total = emiReducing(P, red, N) * N;
-    return (total - P) / P / (N / 12) * 100;
-  }
-  var pct = function (n) { return (Math.round(n * 100) / 100) + "%"; };
-
-  function calc() {
-    var P = +$("fvAmt").value, R = +$("fvRate").value, N = Math.round(+$("fvTen").value);
-    if (!(P > 0) || !(R > 0) || !(N > 0)) return;
-    var fInt = P * R / 100 * N / 12, fTot = P + fInt, fEmi = fTot / N;
-    var rEmi = emiReducing(P, R, N), rTot = rEmi * N, rInt = rTot - P;
-    var equiv = mode === "flat" ? flatToReducing(P, R, N) : reducingToFlat(P, R, N);
-
-    $("convOut").textContent = mode === "flat"
-      ? pct(R) + " flat = " + pct(equiv) + " reducing"
-      : pct(R) + " reducing = " + pct(equiv) + " flat";
-    $("fRate").textContent = pct(R); $("rRate").textContent = pct(R);
-    $("fEmi").textContent = inr(fEmi); $("rEmi").textContent = inr(rEmi);
-    $("fInt").textContent = inr(fInt); $("rInt").textContent = inr(rInt);
-    $("fTot").textContent = inr(fTot); $("rTot").textContent = inr(rTot);
-    $("cmpNote").textContent = "At the same " + pct(R) + " rate, a flat rate costs " + inr(fInt - rInt) +
-      " more in interest over " + N + " months.";
-  }
-
-  ["fvAmt", "fvRate", "fvTen"].forEach(function (id) {
-    $(id).addEventListener("input", calc);
-    $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") calc(); });
-  });
-  $("fvBtn").addEventListener("click", calc);
-
-  document.querySelectorAll(".mode-toggle button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      mode = b.getAttribute("data-mode");
-      document.querySelectorAll(".mode-toggle button").forEach(function (x) {
-        x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b);
-      });
-      $("rateLbl").textContent = (mode === "flat" ? "Flat" : "Reducing balance") + " interest rate (% per year)";
-      calc();
-    });
-  });
-
-  $("calcApply").addEventListener("click", function () {
-    $("f_amount").value = $("fvAmt").value;
-  });
-
-  calc();
+  if ($("yr")) $("yr").textContent = new Date().getFullYear();
 
   // ---------- Apply form ----------
   var form = $("applyForm"), msg = $("formMsg"), btn = $("submitBtn");
+  if (!form) return;
+  var qa = new URLSearchParams(location.search).get("amount");
+  if (qa && /^\d{4,7}$/.test(qa)) $("f_amount").value = qa;
   function show(type, text) { msg.className = "form-msg " + type; msg.textContent = text; }
 
   form.addEventListener("submit", function (e) {

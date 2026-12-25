@@ -9,7 +9,14 @@
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","url":"https://kridhacashwave.com/about","name":"About Kridha Cash Wave","about":{"@type":"FinancialService","name":"Kridha Cash Wave","url":"https://kridhacashwave.com/","areaServed":"IN","serviceType":"Personal Loan"}}</script>
 </head><body>
-<header><div class="container nav"><a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a><div class="nav-cta"><a href="tel:+918130024837" class="nav-phone" aria-label="Call +91 81300 24837">📞 <span>+91 81300 24837</span></a><a href="/#apply" class="btn btn-primary">Apply Now</a></div></div></header>
+<header>
+  <div class="container nav">
+    <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
+    <ul id="menu"><li><a href="/loans">Loans</a></li><li><a href="/flat-vs-reducing-calculator">Flat vs Reducing</a></li><li><a href="/loan-calculator">EMI Calculator</a></li><li><a href="/eligibility">Eligibility</a></li><li><a href="/faq">FAQ</a></li><li><a href="/about" class="active" aria-current="page">About</a></li><li><a href="/contact">Contact</a></li></ul>
+    <div class="nav-cta"><a href="tel:+918130024837" class="nav-phone" aria-label="Call +91 81300 24837">📞 <span>+91 81300 24837</span></a><a href="/apply" class="btn btn-primary">Apply Now</a></div>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
 <main class="legal"><div class="container">
 <h1>About Kridha Cash Wave</h1>
 <p class="upd">Personal loans with a simple online process and clear costs.</p>
@@ -18,8 +25,8 @@
 
 <h2>What we do</h2>
 <ul>
-<li>Give you a free <a href="/#calculator">EMI calculator</a> so you can see your monthly instalment and total interest before you apply.</li>
-<li>Take your loan request through one short <a href="/#apply">online form</a>.</li>
+<li>Give you a free <a href="/loan-calculator">EMI calculator</a> so you can see your monthly instalment and total interest before you apply.</li>
+<li>Take your loan request through one short <a href="/apply">online form</a>.</li>
 <li>Call you, explain the next steps and help you share KYC and income documents digitally.</li>
 <li>Pass your request, with your consent, to lending partners who can process it.</li>
 </ul>
@@ -33,12 +40,30 @@
 </ul>
 
 <h2>Loans you can apply for</h2>
-<p>Personal, medical emergency, education, wedding, travel and debt consolidation loans from ₹10,000 to ₹5,00,000, repaid over 3 to 60 months. See the <a href="/#loans">loan options</a> and <a href="/#eligibility">eligibility and documents</a>.</p>
+<p>Personal, medical emergency, education, wedding, travel and debt consolidation loans from ₹10,000 to ₹5,00,000, repaid over 3 to 60 months. See the <a href="/loans">loan options</a> and <a href="/eligibility">eligibility and documents</a>.</p>
 
 <h2>Beware of fraud</h2>
 <p>If anyone calls in our name and asks for money upfront or your OTP, don't pay and don't share it. Report it to us through the <a href="/contact">contact page</a>.</p>
 
-<p style="margin-top:30px"><a href="/#apply" class="btn btn-primary">Apply for a Loan</a> &nbsp; <a href="/contact" class="btn btn-outline">Contact Us</a></p>
+<p style="margin-top:30px"><a href="/apply" class="btn btn-primary">Apply for a Loan</a> &nbsp; <a href="/contact" class="btn btn-outline">Contact Us</a></p>
 </div></main>
-<footer><div class="container"><div class="disclaimer">Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents.<div class="copy">Call: <a href="tel:+918130024837">+91 81300 24837</a> · © 2026 Kridha Cash Wave. <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></div></div></footer>
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
+        <p>Personal loans with a simple online process and clear costs.</p>
+        <p class="foot-phone">Call or WhatsApp: <a href="tel:+918130024837">+91 81300 24837</a></p>
+      </div>
+      <div><h4>Loans</h4><ul><li><a href="/loans">Loan options</a></li><li><a href="/eligibility">Eligibility and documents</a></li><li><a href="/apply">Apply now</a></li></ul></div>
+      <div><h4>Calculators</h4><ul><li><a href="/loan-calculator">EMI calculator</a></li><li><a href="/flat-vs-reducing-calculator">Flat vs reducing calculator</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact us</a></li><li><a href="/faq">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: The calculators are for illustration only and are not a loan offer. Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents, and are shared with you in a Key Fact Statement before you accept. Borrow only what you can repay; late payment can attract charges and affect your credit score.
+      <div class="copy">© <span id="yr">2026</span> Kridha Cash Wave. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="/app.js"></script>
 </body></html>

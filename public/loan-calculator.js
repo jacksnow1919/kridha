@@ -38,13 +38,13 @@
     $("emi").textContent = inr(res.emi);
     $("totalInterest").textContent = inr(res.totalI);
     $("totalPay").textContent = inr(res.totalP);
-    $("closeMonth").textContent = data.length + " months";
+    $("closeMonth").textContent = data.length;
 
     if (base) {
       $("preOut").textContent = "With this prepayment the loan closes " + (base.rows.length - data.length) +
         " months earlier and you save " + inr(base.totalI - res.totalI) + " in interest.";
     } else {
-      $("preOut").textContent = "Your EMI stays the same and the loan ends earlier.";
+      $("preOut").textContent = "";
     }
 
     var html = "", opts = "";
@@ -69,6 +69,14 @@
     $("bBalance").textContent = inr(d.bal);
   }
 
+  function grad(top, bottom) {
+    return function (ctx) {
+      var g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 400);
+      g.addColorStop(0, top); g.addColorStop(1, bottom);
+      return g;
+    };
+  }
+
   function drawChart() {
     if (typeof Chart === "undefined") return;
     var labels = data.map(function (d) { return d.m; });
@@ -77,8 +85,8 @@
       data: {
         labels: labels,
         datasets: [
-          { label: "Interest", data: data.map(function (d) { return Math.round(d.interest); }), backgroundColor: "#f5b942" },
-          { label: "Principal", data: data.map(function (d) { return Math.round(d.principal); }), backgroundColor: "#0fb5a6" }
+          { label: "Interest", data: data.map(function (d) { return Math.round(d.interest); }), backgroundColor: grad("#ff4d4d", "#ff9999") },
+          { label: "Principal", data: data.map(function (d) { return Math.round(d.principal); }), backgroundColor: grad("#28a745", "#81c784") }
         ]
       },
       options: {

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flat vs Reducing Balance Interest Rate Calculator | Kridha Cash Wave</title>
+<meta name="description" content="Convert a flat interest rate to a reducing balance rate and back. Compare EMI, total interest and total payment, and see how much more a flat rate really costs.">
+<link rel="canonical" href="https://kridhacashwave.com/flat-vs-reducing-calculator">
+<meta property="og:title" content="Flat vs Reducing Balance Interest Rate Calculator | Kridha Cash Wave">
+<meta property="og:description" content="Convert a flat interest rate to a reducing balance rate and back. Compare EMI, total interest and total payment, and see how much more a flat rate really costs.">
+<meta property="og:url" content="https://kridhacashwave.com/flat-vs-reducing-calculator">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<meta name="theme-color" content="#0b1f3a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Flat vs Reducing Balance Interest Rate Calculator","url":"https://kridhacashwave.com/flat-vs-reducing-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
+    <ul id="menu"><li><a href="/loans">Loans</a></li><li><a href="/flat-vs-reducing-calculator" class="active" aria-current="page">Flat vs Reducing</a></li><li><a href="/loan-calculator">EMI Calculator</a></li><li><a href="/eligibility">Eligibility</a></li><li><a href="/faq">FAQ</a></li><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li></ul>
+    <div class="nav-cta"><a href="tel:+918130024837" class="nav-phone" aria-label="Call +91 81300 24837">📞 <span>+91 81300 24837</span></a><a href="/apply" class="btn btn-primary">Apply Now</a></div>
+    <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<section class="calc page-top fvr">
+  <div class="container">
+    <div class="section-head">
+      <span class="tag">Flat vs reducing rate calculator</span>
+      <h1>Flat interest rate vs reducing balance rate calculator</h1>
+      <p>Convert a flat interest rate into its reducing balance rate, and a reducing rate into its flat rate. See the EMI, total interest and how much more or less you pay.</p>
+    </div>
+
+    <div class="fvr-inputs">
+      <div class="fvr-box">
+        <div class="fvr-field">
+          <label for="loanamt">Loan amount (₹)</label>
+          <input id="loanamt" type="number" min="1000" step="1000" value="100000" inputmode="numeric">
+          <small>The loan principal amount</small>
+        </div>
+        <div class="fvr-field">
+          <label for="tenure">Loan tenure</label>
+          <input id="tenure" type="number" min="1" step="1" value="3" inputmode="numeric">
+          <div class="fvr-radio">
+            <label><input type="radio" name="tunit" value="years" checked> Years</label>
+            <label><input type="radio" name="tunit" value="months"> Months</label>
+          </div>
+          <small>Repayment period</small>
+        </div>
+      </div>
+      <div class="fvr-box">
+        <div class="fvr-field">
+          <label for="flatRate">Flat interest rate (%)</label>
+          <input id="flatRate" type="number" min="0.1" max="60" step="0.01" value="12" inputmode="decimal">
+          <small>Annual (yearly) rate</small>
+        </div>
+        <div class="fvr-field">
+          <label for="redRate">Reducing balance rate (%)</label>
+          <input id="redRate" type="number" min="0.1" max="60" step="0.01" value="12" inputmode="decimal">
+          <small>Annual (yearly) rate</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="fvr-results">
+      <div>
+        <h2 class="fvr-h">Flat interest rate to reducing balance rate</h2>
+        <div class="fvr-card">
+          <div class="fvr-row two"><div><span>Flat interest</span><b id="aFlat"></b></div><div><span>Reducing balance</span><b id="aRed"></b></div></div>
+          <div class="fvr-row"><span>EMI</span><b id="aEmi"></b></div>
+          <div class="fvr-row"><span>Total interest</span><b id="aInt"></b></div>
+          <div class="fvr-row"><span>Total payment</span><b id="aTot"></b></div>
+          <div class="fvr-row"><span>Compared with the same rate on reducing balance</span><b class="more" id="aDiff"></b></div>
+        </div>
+      </div>
+      <div>
+        <h2 class="fvr-h">Reducing balance rate to flat interest rate</h2>
+        <div class="fvr-card">
+          <div class="fvr-row two"><div><span>Reducing balance</span><b id="bRed"></b></div><div><span>Flat interest</span><b id="bFlat"></b></div></div>
+          <div class="fvr-row"><span>EMI</span><b id="bEmi"></b></div>
+          <div class="fvr-row"><span>Total interest</span><b id="bInt"></b></div>
+          <div class="fvr-row"><span>Total payment</span><b id="bTot"></b></div>
+          <div class="fvr-row"><span>Compared with the same rate as a flat rate</span><b class="less" id="bDiff"></b></div>
+        </div>
+      </div>
+    </div>
+    <p class="calc-more"><a href="/apply" id="fvrApply">Apply for this loan</a> or plan the full repayment schedule with the <a href="/loan-calculator">EMI calculator</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container legal-inline">
+    <h2>Flat rate and reducing balance rate, explained</h2>
+    <p><b>Flat rate:</b> interest is worked out on the full loan amount for the whole tenure, even though you repay part of the loan every month. On ₹1,00,000 at 12% flat for 3 years, the interest is ₹12,000 a year, ₹36,000 in total.</p>
+    <p><b>Reducing balance rate:</b> interest is charged only on the amount you still owe, so the interest part of each EMI falls month by month. The same ₹1,00,000 at 12% reducing for 3 years costs about ₹19,600 in interest.</p>
+    <p>That's why a flat rate always looks lower than it really is. A 12% flat rate over 3 years works out to roughly 21% on a reducing balance. Before you sign, ask the lender which method they use and compare the two numbers here.</p>
+  </div>
+</section>
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta-band">
+      <div><h2>Compared the rates? Apply in about 3 minutes.</h2><p>One short form, and our team takes it from there.</p></div>
+      <a href="/apply" class="btn">Start My Application</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
+        <p>Personal loans with a simple online process and clear costs.</p>
+        <p class="foot-phone">Call or WhatsApp: <a href="tel:+918130024837">+91 81300 24837</a></p>
+      </div>
+      <div><h4>Loans</h4><ul><li><a href="/loans">Loan options</a></li><li><a href="/eligibility">Eligibility and documents</a></li><li><a href="/apply">Apply now</a></li></ul></div>
+      <div><h4>Calculators</h4><ul><li><a href="/loan-calculator">EMI calculator</a></li><li><a href="/flat-vs-reducing-calculator">Flat vs reducing calculator</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact us</a></li><li><a href="/faq">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li></ul></div>
+    </div>
+    <div class="disclaimer">
+      Disclaimer: The calculators are for illustration only and are not a loan offer. Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents, and are shared with you in a Key Fact Statement before you accept. Borrow only what you can repay; late payment can attract charges and affect your credit score.
+      <div class="copy">© <span id="yr">2026</span> Kridha Cash Wave. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<script src="/fvr.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
