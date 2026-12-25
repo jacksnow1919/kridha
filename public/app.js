@@ -3,39 +3,54 @@
   var $ = function (id) { return document.getElementById(id); };
   $("yr").textContent = new Date().getFullYear();
 
-  // ---------- EMI calculator ----------
+  // ---------- Flat vs reducing calculator ----------
   var pairs = [["amt", "amtTxt"], ["rate", "rateTxt"], ["ten", "tenTxt"]];
+  var mode = "flat";
 
   function fill(r) {
     var p = ((r.value - r.min) / (r.max - r.min)) * 100;
     r.style.setProperty("--p", p + "%");
   }
+  function emiReducing(P, annual, N) {
+    var r = annual / 12 / 100;
+    return r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
+  }
+  // reducing rate that gives the same EMI as a flat rate (bisection)
+  function flatToReducing(P, flat, N) {
+    var target = (P + P * flat / 100 * N / 12) / N, lo = 0, hi = 300;
+    for (var i = 0; i < 80; i++) {
+      var mid = (lo + hi) / 2;
+      if (emiReducing(P, mid, N) > target) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
+  }
+  function reducingToFlat(P, red, N) {
+    var total = emiReducing(P, red, N) * N;
+    return (total - P) / P / (N / 12) * 100;
+  }
+  var pct = function (n) { return (Math.round(n * 100) / 100) + "%"; };
 
   function calc() {
     var P = +$("amt").value, R = +$("rate").value, N = +$("ten").value;
-    var r = R / 12 / 100;
-    var emi = r === 0 ? P / N : (P * r * Math.pow(1 + r, N)) / (Math.pow(1 + r, N) - 1);
-    var total = emi * N, interest = total - P;
-    $("emiOut").textContent = inr(emi);
-    $("pOut").textContent = inr(P);
-    $("iOut").textContent = inr(interest);
-    $("tOut").textContent = inr(total);
-    $("donut").style.setProperty("--a", (P / total) * 100 + "%");
+    // same headline rate, both methods
+    var fInt = P * R / 100 * N / 12, fTot = P + fInt, fEmi = fTot / N;
+    var rEmi = emiReducing(P, R, N), rTot = rEmi * N, rInt = rTot - P;
+    var equiv = mode === "flat" ? flatToReducing(P, R, N) : reducingToFlat(P, R, N);
+
+    $("convOut").textContent = mode === "flat"
+      ? pct(R) + " flat = " + pct(equiv) + " reducing"
+      : pct(R) + " reducing = " + pct(equiv) + " flat";
+    $("fRate").textContent = pct(R); $("rRate").textContent = pct(R);
+    $("fEmi").textContent = inr(fEmi); $("rEmi").textContent = inr(rEmi);
+    $("fInt").textContent = inr(fInt); $("rInt").textContent = inr(rInt);
+    $("fTot").textContent = inr(fTot); $("rTot").textContent = inr(rTot);
+    $("cmpNote").textContent = "At the same " + pct(R) + " rate, a flat rate costs " + inr(fInt - rInt) +
+      " more in interest over " + N + " months.";
+
     $("amtTxt").value = P.toLocaleString("en-IN");
     $("rateTxt").value = R;
     $("tenTxt").value = N;
     pairs.forEach(function (pr) { fill($(pr[0])); });
-    if ($("sched").classList.contains("open")) schedule(P, r, N, emi);
-  }
-
-  function schedule(P, r, N, emi) {
-    var bal = P, rows = "";
-    for (var m = 1; m <= N; m++) {
-      var int = bal * r, prin = emi - int;
-      bal = Math.max(0, bal - prin);
-      rows += "<tr><td>" + m + "</td><td>" + inr(emi) + "</td><td>" + inr(prin) + "</td><td>" + inr(int) + "</td><td>" + inr(bal) + "</td></tr>";
-    }
-    $("schedBody").innerHTML = rows;
   }
 
   pairs.forEach(function (pr) {
@@ -51,11 +66,15 @@
     txt.addEventListener("keydown", function (e) { if (e.key === "Enter") txt.blur(); });
   });
 
-  $("schedBtn").addEventListener("click", function () {
-    var s = $("sched");
-    s.classList.toggle("open");
-    this.textContent = s.classList.contains("open") ? "Hide schedule" : "Show month-by-month schedule";
-    calc();
+  document.querySelectorAll(".mode-toggle button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      mode = b.getAttribute("data-mode");
+      document.querySelectorAll(".mode-toggle button").forEach(function (x) {
+        x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b);
+      });
+      $("rateLbl").textContent = (mode === "flat" ? "Flat" : "Reducing balance") + " interest rate (per year)";
+      calc();
+    });
   });
 
   $("calcApply").addEventListener("click", function () {

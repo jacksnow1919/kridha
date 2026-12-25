@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan EMI Calculator with Prepayment and Schedule | Kridha Cash Wave</title>
+<meta name="description" content="Calculate the EMI for a home, car, personal or business loan, see the month-by-month schedule and chart, test a prepayment, and download it as CSV or PDF.">
+<link rel="canonical" href="https://kridhacashwave.com/loan-calculator">
+<meta property="og:title" content="Loan EMI Calculator | Kridha Cash Wave"><meta property="og:url" content="https://kridhacashwave.com/loan-calculator"><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kridha Cash Wave Loan Calculator","url":"https://kridhacashwave.com/loan-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}</script>
+</head><body>
+<header><div class="container nav"><a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a><div class="nav-cta"><a href="tel:+918130024837" class="nav-phone" aria-label="Call +91 81300 24837">📞 <span>+91 81300 24837</span></a><a href="/#apply" class="btn btn-primary">Apply Now</a></div></div></header>
+
+<section class="calc lc">
+  <div class="container" id="lcReport">
+    <div class="section-head">
+      <span class="tag">Loan calculator</span>
+      <h1>Loan EMI calculator with schedule and prepayment</h1>
+      <p>Pick a loan type, enter your numbers and see the EMI, the split of every instalment, and how a prepayment shortens your loan. Everything runs on your device.</p>
+    </div>
+
+    <div class="lc-card">
+      <div class="lc-grid">
+        <div><label for="loanType">Loan type</label>
+          <select id="loanType"><option>Personal Loan</option><option>Home Loan</option><option>Car Loan</option><option>Business Loan</option></select></div>
+        <div><label for="loanAmount">Loan amount (₹)</label><input id="loanAmount" type="number" min="1000" step="1000" value="500000"></div>
+        <div><label for="rate">Interest rate (% per year)</label><input id="rate" type="number" min="0" max="60" step="0.01" value="13.75"></div>
+        <div><label for="years">Tenure (years)</label><input id="years" type="number" min="1" max="30" step="1" value="5"></div>
+      </div>
+      <p class="lc-hint">Picking a loan type fills in an example rate and tenure. Change them to match your actual offer.</p>
+      <div class="lc-actions">
+        <button class="btn btn-primary" id="calcBtn" type="button">Calculate</button>
+        <button class="btn btn-outline" id="csvBtn" type="button">Download Excel (CSV)</button>
+        <button class="btn btn-outline" id="pdfBtn" type="button">Download PDF</button>
+      </div>
+    </div>
+
+    <div class="lc-summary">
+      <div><span>Monthly EMI</span><b id="emi">₹0</b></div>
+      <div><span>Total interest</span><b id="totalInterest">₹0</b></div>
+      <div><span>Total payment</span><b id="totalPay">₹0</b></div>
+      <div><span>Loan closes in</span><b id="closeMonth">0 months</b></div>
+    </div>
+
+    <div class="lc-two">
+      <div class="lc-card">
+        <h3>EMI breakup for a month</h3>
+        <select id="monthSelect" aria-label="Select month"></select>
+        <div class="lc-rows">
+          <div><span>Interest</span><b id="bInterest">₹0</b></div>
+          <div><span>Principal</span><b id="bPrincipal">₹0</b></div>
+          <div><span>Balance after EMI</span><b id="bBalance">₹0</b></div>
+        </div>
+      </div>
+      <div class="lc-card">
+        <h3>Prepayment simulator</h3>
+        <div class="lc-grid two">
+          <div><label for="preMonth">Prepayment month</label><input id="preMonth" type="number" min="1" placeholder="e.g. 12"></div>
+          <div><label for="preAmount">Prepayment amount (₹)</label><input id="preAmount" type="number" min="0" step="1000" placeholder="e.g. 50000"></div>
+        </div>
+        <div class="lc-actions"><button class="btn btn-primary" id="preBtn" type="button">Apply prepayment</button><button class="btn btn-outline" id="preClear" type="button">Clear</button></div>
+        <p class="lc-pre" id="preOut">Your EMI stays the same and the loan ends earlier.</p>
+      </div>
+    </div>
+
+    <div class="lc-card"><canvas id="loanChart" height="140" aria-label="Interest and principal paid each month"></canvas></div>
+
+    <div class="lc-card lc-table">
+      <table>
+        <thead><tr><th>Month</th><th>EMI</th><th>Interest</th><th>Principal</th><th>Prepayment</th><th>Balance</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p class="calc-more">Quoted a flat rate? Convert it with the <a href="/#calculator">flat vs reducing calculator</a>, or <a href="/#apply">apply for a loan</a>.</p>
+  </div>
+</section>
+
+<footer><div class="container"><div class="disclaimer">This calculator is for illustration only and is not a loan offer. Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents.<div class="copy">Call: <a href="tel:+918130024837">+91 81300 24837</a> · © 2026 Kridha Cash Wave. <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/loan-calculator.js"></script>
+</body></html>

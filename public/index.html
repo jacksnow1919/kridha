@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kridha Cash Wave | Personal Loans Online with EMI Calculator</title>
-<meta name="description" content="Apply for a personal loan online with Kridha Cash Wave. Check your EMI with our free loan calculator, see eligibility and documents, and apply in a few minutes.">
+<meta name="description" content="Apply for a personal loan online with Kridha Cash Wave. Compare flat and reducing interest rates, check your EMI, see eligibility and documents, and apply in a few minutes.">
 <link rel="canonical" href="https://kridhacashwave.com/">
 <meta property="og:title" content="Kridha Cash Wave | Personal Loans Online">
 <meta property="og:description" content="Check your EMI, see eligibility and apply for a personal loan online.">
@@ -20,9 +20,10 @@
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"FinancialService","name":"Kridha Cash Wave","url":"https://kridhacashwave.com/","areaServed":"IN","serviceType":"Personal Loan"},
+    {"@type":"FinancialService","name":"Kridha Cash Wave","url":"https://kridhacashwave.com/","areaServed":"IN","serviceType":"Personal Loan","telephone":"+91-8130024837"},
     {"@type":"FAQPage","mainEntity":[
       {"@type":"Question","name":"How is my EMI calculated?","acceptedAnswer":{"@type":"Answer","text":"EMI = P x r x (1+r)^n / ((1+r)^n - 1), where P is the loan amount, r is the monthly interest rate (annual rate / 12 / 100) and n is the number of monthly instalments."}},
+      {"@type":"Question","name":"What is the difference between a flat rate and a reducing balance rate?","acceptedAnswer":{"@type":"Answer","text":"With a flat rate, interest is charged on the full loan amount for the whole tenure. With a reducing balance rate, interest is charged only on the amount you still owe, so the same number as a flat rate costs much more."}},
       {"@type":"Question","name":"Which documents do I need?","acceptedAnswer":{"@type":"Answer","text":"PAN card, Aadhaar card, your last 3 months of bank statements, and salary slips if you are salaried or ITR if you are self-employed."}},
       {"@type":"Question","name":"Does checking my EMI affect my credit score?","acceptedAnswer":{"@type":"Answer","text":"No. The EMI calculator only does maths in your browser. Nothing is checked or stored."}}
     ]}
@@ -37,14 +38,15 @@
     <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
     <ul id="menu">
       <li><a href="#loans">Loans</a></li>
-      <li><a href="#calculator">EMI Calculator</a></li>
+      <li><a href="#calculator">Flat vs Reducing</a></li>
+      <li><a href="/loan-calculator">Loan Calculator</a></li>
       <li><a href="#how">How It Works</a></li>
       <li><a href="#eligibility">Eligibility</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="/about">About</a></li>
       <li><a href="/contact">Contact</a></li>
     </ul>
-    <a href="#apply" class="btn btn-primary">Apply Now</a>
+    <div class="nav-cta"><a href="tel:+918130024837" class="nav-phone" aria-label="Call +91 81300 24837">📞 <span>+91 81300 24837</span></a><a href="#apply" class="btn btn-primary">Apply Now</a></div>
     <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
   </div>
 </header>
@@ -108,22 +110,26 @@
 <section id="calculator" class="calc">
   <div class="container">
     <div class="section-head">
-      <span class="tag">Free EMI calculator</span>
-      <h2>See your EMI before you apply</h2>
-      <p>Move the sliders or type the numbers. Everything is calculated on your device, nothing is saved.</p>
+      <span class="tag">Flat vs reducing rate calculator</span>
+      <h2>Flat rate or reducing balance: see the real cost</h2>
+      <p>A 12% flat rate is not the same as 12% on a reducing balance. Enter the rate you were quoted and see your EMI, total interest and the equivalent rate under the other method.</p>
     </div>
 
     <div class="calc-box">
       <div class="calc-inputs">
+        <div class="mode-toggle" role="tablist" aria-label="Rate you were quoted">
+          <button type="button" class="on" data-mode="flat" role="tab" aria-selected="true">I have a flat rate</button>
+          <button type="button" data-mode="reducing" role="tab" aria-selected="false">I have a reducing rate</button>
+        </div>
         <div class="field">
           <div class="field-top"><label for="amt">Loan amount</label><div class="val">₹&nbsp;<input id="amtTxt" inputmode="numeric" aria-label="Loan amount"></div></div>
           <input type="range" id="amt" min="10000" max="500000" step="5000" value="200000">
           <div class="range-limits"><span>₹10,000</span><span>₹5,00,000</span></div>
         </div>
         <div class="field">
-          <div class="field-top"><label for="rate">Interest rate (per year)</label><div class="val small"><input id="rateTxt" inputmode="decimal" aria-label="Interest rate">&nbsp;%</div></div>
-          <input type="range" id="rate" min="8" max="36" step="0.25" value="14">
-          <div class="range-limits"><span>8%</span><span>36%</span></div>
+          <div class="field-top"><label for="rate" id="rateLbl">Flat interest rate (per year)</label><div class="val small"><input id="rateTxt" inputmode="decimal" aria-label="Interest rate">&nbsp;%</div></div>
+          <input type="range" id="rate" min="1" max="36" step="0.25" value="12">
+          <div class="range-limits"><span>1%</span><span>36%</span></div>
         </div>
         <div class="field" style="margin-bottom:0">
           <div class="field-top"><label for="ten">Tenure</label><div class="val small"><input id="tenTxt" inputmode="numeric" aria-label="Tenure in months">&nbsp;months</div></div>
@@ -132,22 +138,22 @@
         </div>
       </div>
       <div class="calc-result">
-        <div class="emi-label">Your monthly EMI</div>
-        <div class="emi" id="emiOut">₹0</div>
-        <div class="donut" id="donut" role="img" aria-label="Principal versus interest"></div>
-        <div class="legend">
-          <div><span><i class="dot" style="background:var(--teal)"></i>Principal</span><span id="pOut">₹0</span></div>
-          <div><span><i class="dot" style="background:var(--gold)"></i>Total interest</span><span id="iOut">₹0</span></div>
-          <div><span>Total payable</span><span id="tOut">₹0</span></div>
-        </div>
+        <div class="emi-label">Your rate converts to</div>
+        <div class="conv" id="convOut">12% flat = 21.4% reducing</div>
+        <table class="cmp">
+          <thead><tr><th></th><th>Flat rate</th><th>Reducing balance</th></tr></thead>
+          <tbody>
+            <tr><td>Rate per year</td><td id="fRate"></td><td id="rRate"></td></tr>
+            <tr><td>Monthly EMI</td><td id="fEmi"></td><td id="rEmi"></td></tr>
+            <tr><td>Total interest</td><td id="fInt"></td><td id="rInt"></td></tr>
+            <tr><td>Total payment</td><td id="fTot"></td><td id="rTot"></td></tr>
+          </tbody>
+        </table>
+        <p class="cmp-note" id="cmpNote"></p>
         <a href="#apply" class="btn btn-primary" id="calcApply">Apply for this loan</a>
       </div>
     </div>
-
-    <div class="sched-toggle"><button class="btn btn-outline" id="schedBtn">Show month-by-month schedule</button></div>
-    <div class="sched" id="sched">
-      <table><thead><tr><th>Month</th><th>EMI</th><th>Principal</th><th>Interest</th><th>Balance</th></tr></thead><tbody id="schedBody"></tbody></table>
-    </div>
+    <p class="calc-more">Need a month-by-month schedule, prepayment check or a PDF? Use the <a href="/loan-calculator">full loan calculator</a>.</p>
   </div>
 </section>
 
@@ -237,6 +243,7 @@
     </div>
     <div class="faq-list">
       <details><summary>How is my EMI calculated?</summary><p>EMI = P × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1). P is the loan amount, r is the monthly rate (annual rate ÷ 12 ÷ 100) and n is the number of months. Our calculator does this for you and also shows the month-by-month split.</p></details>
+      <details><summary>What is the difference between a flat rate and a reducing balance rate?</summary><p>With a flat rate, interest is charged on the full loan amount for the whole tenure, even as you repay it. With a reducing balance rate, interest is charged only on the amount you still owe, so it falls every month. That's why a flat rate costs much more than the same number on a reducing balance. Ask your lender which method they use and compare using the calculator above.</p></details>
       <details><summary>Will the interest rate be the same as in the calculator?</summary><p>Not necessarily. The calculator uses the rate you enter. Your actual rate, fees and amount are decided after the lender reviews your income and credit profile, and they're shown to you in writing before you accept.</p></details>
       <details><summary>Which documents do I need?</summary><p>PAN card, Aadhaar card, your last 3 months of bank statements, plus salary slips if you're salaried or your latest ITR if you're self-employed.</p></details>
       <details><summary>Does checking my EMI affect my credit score?</summary><p>No. The calculator only does maths in your browser. Nothing is checked or stored.</p></details>
@@ -261,13 +268,14 @@
       <div>
         <a href="/" class="logo"><div class="logo-mark">₹</div><span>Kridha <b>Cash Wave</b></span></a>
         <p>Personal loans with a simple online process and clear costs.</p>
+        <p class="foot-phone">Call or WhatsApp: <a href="tel:+918130024837">+91 81300 24837</a></p>
       </div>
-      <div><h4>Explore</h4><ul><li><a href="#loans">Loan options</a></li><li><a href="#calculator">EMI calculator</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#apply">Apply now</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#loans">Loan options</a></li><li><a href="#calculator">Flat vs reducing calculator</a></li><li><a href="/loan-calculator">Loan calculator</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#apply">Apply now</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact us</a></li></ul></div>
       <div><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Use</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     </div>
     <div class="disclaimer">
-      Disclaimer: The EMI calculator is for illustration only and is not a loan offer. Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents, and are shared with you in a Key Fact Statement before you accept. Borrow only what you can repay; late payment can attract charges and affect your credit score.
+      Disclaimer: The calculators are for illustration only and is not a loan offer. Loan approval, amount, interest rate, tenure and fees are decided by the lender after checking your eligibility and documents, and are shared with you in a Key Fact Statement before you accept. Borrow only what you can repay; late payment can attract charges and affect your credit score.
       <div class="copy">© <span id="yr"></span> Kridha Cash Wave. All rights reserved.</div>
     </div>
   </div>
